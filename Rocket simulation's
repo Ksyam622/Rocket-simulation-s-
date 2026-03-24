@@ -1,0 +1,43 @@
+g = 9.81        # gravity (m/s²) - always pulls down
+mass = 10       # rocket mass in kg
+thrust = 250    # engine push force in Newtons
+drag_coeff = 0.5 # how much air resists
+
+# --- STARTING VALUES ---
+velocity = 0    # starts from rest
+height = 0      # ground level
+time = 0        # start time
+dt = 0.01       # every 0.01 seconds update
+
+# --- LISTS to store data ---
+times = []
+heights = []
+velocities = []
+
+# --- SIMULATION LOOP ---
+while height >= 0:
+    # Step 1: Calculate drag
+    drag = drag_coeff * velocity**2
+
+    # Step 2: Calculate net force (F = T - mg - D)
+    if time < 3:  # engine burns for 3 seconds
+        F_net = thrust - (mass * g) - drag
+    else:
+        F_net = -(mass * g) - drag  # engine off
+
+    # Step 3: a = F/m  ← nuvvu cheppindi ithe!
+    acceleration = F_net / mass
+
+    # Step 4: Update velocity and height
+    velocity = velocity + acceleration * dt
+    height = height + velocity * dt
+    time = time + dt
+
+    # Store values
+    times.append(time)
+    heights.append(height)
+    velocities.append(velocity)
+
+# --- PRINT RESULTS ---
+print(f"Max Height: {max(heights):.2f} meters")
+print(f"Flight Time: {time:.2f} seconds")
