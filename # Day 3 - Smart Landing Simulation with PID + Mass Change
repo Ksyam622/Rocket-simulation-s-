@@ -1,0 +1,35 @@
+altitude = 100000
+velocity = -50
+mass = 3000
+gravity = 9.8
+fuel_burn = 5
+
+print("=== Smart Landing with Mass Change ===")
+
+for second in range(500):
+    if altitude <= 0:
+        print("LANDED! T:", second)
+        print("Landing velocity:", round(velocity, 1), "m/s")
+        print("Final mass:", round(mass, 1), "kg")
+        break
+
+    weight = mass * gravity
+
+    if altitude < 50000:
+        target_vel = -altitude / 500
+        error = velocity - target_vel
+        thrust = weight + (error * 100)
+        if thrust < 0:
+            thrust = 0
+        mass = mass - fuel_burn
+    else:
+        thrust = 0
+
+    acc = (thrust - weight) / mass
+    velocity = velocity + acc
+    altitude = altitude + velocity
+
+    print("T:", second,
+          "Alt:", round(altitude/1000, 2), "km",
+          "Vel:", round(velocity, 1), "m/s",
+          "Mass:", round(mass, 1), "kg")
