@@ -1,0 +1,9 @@
+m = 3000;
+v = 7900;
+KE = 0.5 * m * v^2;
+disp(['Kinetic Energy: ', num2str(KE), ' Joules'])
+disp(['In Giga Joules: ', num2str(round(KE/1e9, 2)), ' GJ'])
+
+
+Kinetic Energy: 93615000000 Joules
+In Giga Joules: 93.62 GJ
